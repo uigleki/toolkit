@@ -1,148 +1,28 @@
 # toolkit
 
-My preferred setup and configurations
+My setup for devices Nix doesn't manage: Windows work machines and Android.
 
-## Features
+Linux is fully declared in [dotfiles](https://github.com/uigleki/dotfiles).
 
-- Open source first, privacy focused
-- Simple yet powerful configurations
-- Focus on efficiency and stability
-- Based on my [tool selection criteria](docs/criteria.md)
+## Windows Setup
 
-## Software List
+1. From a normal (non-admin) PowerShell, run [setup.ps1](setup.ps1):
 
-### Linux
+   ```powershell
+   iwr -useb https://raw.githubusercontent.com/uigleki/toolkit/main/setup.ps1 | iex
+   ```
 
-| Category     | Software                 |
-| ------------ | ------------------------ |
-| Browser      | Firefox                  |
-| Code Editor  | Visual Studio Code       |
-| Dir Encrypt  | Cryptomator              |
-| Dir Sync     | [FreeFileSync][freefile] |
-| Downloader   | Motrix                   |
-| English Font | Ubuntu font              |
-| Gaming       | Steam                    |
-| Input Method | 小鹤双拼 (fcitx5)        |
-| Mesh Network | Tailscale                |
-| Music Player | Elisa                    |
-| Phone Link   | KDEConnect               |
-| Text Editor  | helix                    |
-| Torrent      | qBittorrent Enhanced     |
-| Video Player | mpv                      |
+2. Reboot and run it again, to install [NixOS-WSL][nixos] now that WSL works
+3. By hand:
+   - [Optimizer][optimizer], with the settings below
+   - Disable CABC (Content Adaptive Brightness Control), if the screen dims on its own
 
-[freefile]: https://freefilesync.org/download.php
+Keep everything up to date with `winget upgrade --all`.
 
-### Android
-
-| Category          | Software                 |
-| ----------------- | ------------------------ |
-| 2FA               | Aegis Authenticator      |
-| Dictionary        | 欧路词典                 |
-| Downloader        | Download Navi            |
-| FOSS              | F-Droid                  |
-| File Manager      | MiXplorer                |
-| Live Wallpaper    | Muzei Live Wallpaper     |
-| Markdown Editor   | Markor                   |
-| Music Player      | Gramophone               |
-| Music Recognition | Shazam                   |
-| Outdoor Tools     | Trail Sense              |
-| Torrent           | LibreTorrent             |
-| Weather           | [Breezy Weather][breezy] |
-
-[breezy]: https://breezy-weather.github.io/fdroid-repo/fdroid/repo
-
-### Windows
-
-| Category     | Software               |
-| ------------ | ---------------------- |
-| Compression  | 7-Zip                  |
-| Image Viewer | ImageGlass             |
-| Input Method | [小鹤双拼方案][flypy]  |
-| Key Mapping  | PowerToys              |
-| Net Speed    | TrafficMonitor         |
-| Optimizer    | [Optimizer][optimizer] |
-| Sandbox      | Sandboxie Plus         |
-| Uninstaller  | Bulk Crap Uninstaller  |
-| VPN Client   | Cloudflare WARP        |
-| Video Player | mpv.net                |
-| WSL          | [NixOS][nixos]         |
-
-[flypy]: configs/flypy.reg
 [optimizer]: https://github.com/hellzerg/optimizer/releases/latest
 [nixos]: https://github.com/nix-community/NixOS-WSL/releases/latest
 
-### Browser Extensions
-
-| Category        | Extension                      |
-| --------------- | ------------------------------ |
-| Ad Blocking     | [uBlock Origin][ublock]        |
-| Steam           | [Augmented Steam][augsteam]    |
-| Tab Management  | [Tab Stash][tabstash]          |
-| Translation Web | [Immersive Translate][imtrans] |
-
-[ublock]: https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/
-[augsteam]: https://addons.mozilla.org/en-US/firefox/addon/augmented-steam/
-[tabstash]: https://addons.mozilla.org/en-US/firefox/addon/tab-stash/
-[imtrans]: https://addons.mozilla.org/en-US/firefox/addon/immersive-translate/
-
-### Optional
-
-| Category        | Software   |
-| --------------- | ---------- |
-| 3D Modeling     | Blender    |
-| Audio Editor    | Audacity   |
-| Bitmap Editor   | GIMP       |
-| Boot Disk       | Ventoy     |
-| Game Assistant  | WeMod      |
-| Game Engine     | Godot      |
-| Office Suite    | OnlyOffice |
-| Paint           | Krita      |
-| Vector Editor   | Inkscape   |
-| Video Editor    | Kdenlive   |
-| Video Transcode | HandBrake  |
-
-## Dev Setup
-
-### Code OSS Extensions
-
-General:
-
-- DavidAnson.vscode-markdownlint
-- Tyriar.sort-lines
-- catppuccin.catppuccin-vsc-pack
-- prettier.prettier-vscode
-- usernamehw.errorlens
-- yzhang.markdown-all-in-one
-
-Nix:
-
-- jnoortheen.nix-ide
-- mkhl.direnv
-
-Python:
-
-- charliermarsh.ruff
-- ms-python.python
-- ms-toolsai.jupyter
-
-Miscellaneous:
-
-- Dart-Code.flutter
-- golang.go
-- mads-hartmann.bash-ide-vscode
-- mechatroner.rainbow-csv
-- ms-vscode.powershell
-- muhammad-sammy.csharp
-- rust-lang.rust-analyzer
-- tamasfe.even-better-toml
-
-## App Config
-
-- [mpv.conf](configs/mpv.conf) - mpv media player settings
-- [vscode-settings.json](configs/vscode-settings.json) - Code OSS settings
-- [flypy.reg](configs/flypy.reg) - 小鹤双拼输入法方案 (Windows)
-
-### Windows Optimizer
+### Optimizer
 
 - General
   - System
@@ -156,6 +36,39 @@ Miscellaneous:
   - Windows Update
   - Privacy
     - All except Enhance Privacy
+
+## Firefox extensions
+
+- [uBlock Origin](https://addons.mozilla.org/en-US/firefox/addon/ublock-origin/)
+- [Tab Stash](https://addons.mozilla.org/en-US/firefox/addon/tab-stash/)
+
+## VS Code
+
+The script applies [the settings](configs/vscode-settings.json) and installs the theme and Error Lens. Per language, as needed:
+
+- C#: ms-dotnettools.csharp
+- Python: ms-python.python, ms-toolsai.jupyter
+- PowerShell: ms-vscode.powershell
+- Others: mechatroner.rainbow-csv, tombi-toml.tombi
+
+## Android
+
+| Category          | Software                 |
+| ----------------- | ------------------------ |
+| 2FA               | Aegis Authenticator      |
+| Dictionary        | 欧路词典                 |
+| Downloader        | Download Navi            |
+| FOSS              | F-Droid                  |
+| File Manager      | MiXplorer                |
+| Live Wallpaper    | Muzei Live Wallpaper     |
+| Markdown Editor   | Markor                   |
+| Music Player      | APlayer                  |
+| Music Recognition | Shazam                   |
+| Outdoor Tools     | Trail Sense              |
+| Torrent           | LibreTorrent             |
+| Weather           | [Breezy Weather][breezy] |
+
+[breezy]: https://breezy-weather.github.io/fdroid-repo/fdroid/repo
 
 ## License
 
